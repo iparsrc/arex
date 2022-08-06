@@ -1,0 +1,3 @@
+logging:
+  driver: dev
+  level: info
