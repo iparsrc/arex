@@ -5,6 +5,9 @@ databases:
     debug: true
     user: admin
 
+grpc:
+  port: ${PORT:9081}
+
 logging:
   driver: dev
   level: info

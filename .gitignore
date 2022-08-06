@@ -15,5 +15,6 @@
 # vendor/
 
 # Custom
+**/.DS_Store
 proto/**/*.pb.go
 proto/**/*.pb.gw.go
