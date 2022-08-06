@@ -1,3 +1,10 @@
+databases:
+  pg:
+    address: :26257
+    database: defaultdb
+    debug: true
+    user: admin
+
 logging:
   driver: dev
   level: info
