@@ -11,3 +11,12 @@ grpc:
 logging:
   driver: dev
   level: info
+
+services:
+  invoices:
+    url: 127.0.0.1:9081
+  users:
+    url: 127.0.0.1:9081
+
+temporal:
+  dsn: 127.0.0.1:7233
