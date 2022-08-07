@@ -4,7 +4,7 @@ import (
 	"go.uber.org/fx"
 )
 
-var Module = fx.Options(
+var BaseModule = fx.Options(
 	fx.Provide(ProvideConfig),
 	fx.Provide(ProvideDB),
 )

@@ -6,7 +6,7 @@ import (
 	"go.uber.org/zap"
 )
 
-var Module = fx.Options(
+var BaseModule = fx.Options(
 	fx.Provide(ProvideConfig),
 	fx.Provide(ProvideZapConfig),
 	fx.Provide(ProvideLogger),
