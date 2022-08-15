@@ -1,0 +1,109 @@
+syntax = "proto3";
+
+package arex.service.users;
+
+option go_package = "github.com/parsaakbari1209/arex/proto/users";
+
+import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
+import "proto/shared/money.proto";
+
+service Users {
+    // Investor
+    rpc GetInvestor(GetInvestorRequest) returns (Investor) {}
+    rpc CreateInvestor(CreateInvestorRequest) returns (Investor) {}
+    rpc UpdateInvestor(UpdateInvestorRequest) returns (Investor) {}
+    rpc DeleteInvestor(DeleteInvestorRequest) returns (google.protobuf.Empty) {}
+
+    // Issuer
+    rpc GetIssuer(GetIssuerRequest) returns (Issuer) {}
+    rpc CreateIssuer(CreateIssuerRequest) returns (Issuer) {}
+    rpc UpdateIssuer(UpdateIssuerRequest) returns (Issuer) {}
+    rpc DeleteIssuer(DeleteIssuerRequest) returns (google.protobuf.Empty) {}
+
+    // User
+    rpc GetUser(GetUserRequest) returns (User) {}
+    rpc CreateUser(CreateUserRequest) returns (User) {}
+    rpc UpdateUser(UpdateUserRequest) returns (User) {}
+    rpc DeleteUser(DeleteUserRequest) returns (google.protobuf.Empty) {}
+}
+
+message Investor {
+    string name = 1;
+    google.protobuf.Timestamp create_time = 2;
+    int64 version = 3;
+    string user_name = 4;
+    arex.shared.Money balance = 5;
+}
+
+message GetInvestorRequest {
+    string name = 1;
+}
+
+message CreateInvestorRequest {
+    string user_name = 1;
+}
+
+message UpdateInvestorRequest {
+    string name = 1;
+    int64 version = 2;
+    arex.shared.Money balance = 3;
+}
+
+message DeleteInvestorRequest {
+    string name = 1;
+}
+
+message Issuer {
+    string name = 1;
+    google.protobuf.Timestamp create_time = 2;
+    int64 version = 3;
+    string user_name = 4;
+    arex.shared.Money balance = 5;
+}
+
+message GetIssuerRequest {
+    string name = 1;
+}
+
+message CreateIssuerRequest {
+    string user_name = 1;
+}
+
+message UpdateIssuerRequest {
+    string name = 1;
+    int64 version = 2;
+    arex.shared.Money balance = 3;
+}
+
+message DeleteIssuerRequest {
+    string name = 1;
+}
+
+message User {
+    string name = 1;
+    google.protobuf.Timestamp create_time = 2;
+    string display_name = 3;
+    string email = 4;
+}
+
+message GetUserRequest {
+    string name = 1;
+}
+
+message CreateUserRequest {
+    string display_name = 1;
+    string email = 2;
+    string password = 3;
+}
+
+message UpdateUserRequest {
+    string name = 1;
+    string display_name = 2;
+    string email = 3;
+    string password = 4;
+}
+
+message DeleteUserRequest {
+    string name = 1;
+}
