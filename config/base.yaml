@@ -1,9 +1,10 @@
 databases:
   pg:
-    address: :26257
-    database: defaultdb
-    debug: true
-    user: admin
+    address: ${PG_ADDRESS:127.0.0.1:26257}
+    database: ${PG_DATABASE:defaultdb}
+    debug: ${PG_DEBUG:true}
+    password: ${PG_PASSWORD:""}
+    user: ${PG_USER:admin}
 
 grpc:
   port: ${PORT:9081}
@@ -14,9 +15,9 @@ logging:
 
 services:
   invoices:
-    url: 127.0.0.1:9081
+    url: ${SERVICE_INVOICES:127.0.0.1:9081}
   users:
-    url: 127.0.0.1:9081
+    url: ${SERVICE_USERS:127.0.0.1:9081}
 
 temporal:
-  dsn: 127.0.0.1:7233
+  dsn: ${TEMPORAL:127.0.0.1:7233}
