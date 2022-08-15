@@ -4,10 +4,13 @@ import (
 	"log"
 
 	"github.com/spf13/cobra"
+
+	"github.com/parsaakbari1209/arex/pkg/meta"
 )
 
 var rootCmd = cobra.Command{
-	Use: "root",
+	Use:     meta.Name,
+	Version: meta.Version,
 }
 
 func Execute() {
