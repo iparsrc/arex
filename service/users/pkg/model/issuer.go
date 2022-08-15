@@ -1,0 +1,15 @@
+package model
+
+import (
+	"time"
+
+	"github.com/Rhymond/go-money"
+)
+
+type Issuer struct {
+	ID        string      `json:"name"`
+	CreatedAt time.Time   `json:"create_time"`
+	Version   int64       `json:"version"`
+	UserID    string      `json:"user_name"`
+	Balance   money.Money `json:"balance"`
+}
